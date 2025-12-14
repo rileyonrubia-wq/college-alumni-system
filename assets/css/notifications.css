@@ -1,0 +1,194 @@
+/* Notification bell, dropdown and modal styles */
+
+.header-left-controls {
+    position: absolute;
+    right: 16px;      /* upper-right within header */
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1200;
+}
+
+/* Ensure header content is the positioning context so the bell doesn't float over other header elements */
+.header .header-content { position: relative; }
+
+/* Add minimal spacing between college logo and notification bell */
+.header-right { padding-right: 60px; }
+
+@media (max-width: 640px) {
+    .header-right { padding-right: 40px; }
+}
+
+.notif-btn {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: none;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    font-weight: 600;
+}
+.notif-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(112, 197, 119, 0.774);
+    box-shadow: 0 6px 14px rgba(59,167,97,0.06);
+}
+
+.notif-icon { font-size: 18px; line-height: 1; }
+.notif-badge {
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Dropdown */
+.notif-dropdown {
+    position: fixed;
+    right: auto;
+    left: auto;
+    top: calc(var(--header-height) + 8px);
+    width: 360px;
+    max-height: 420px;
+    background: #fff;
+    border: 1px solid rgba(31,74,46,0.12);
+    box-shadow: 0 12px 32px rgba(10,20,10,0.12);
+    border-radius: 10px;
+    overflow: auto;
+    padding: 12px;
+    display: none;
+    z-index: 10021;
+}
+
+/* dropdown visibility is controlled via aria-hidden for accessibility; JS will set this */
+.notif-dropdown:not([inert]) { display: block; }
+
+/* Improved focus styles for accessibility */
+.notif-item:focus {
+    outline: 2px solid #508f5e;
+    outline-offset: 2px;
+    background: #f5f9f5;
+}
+
+/* section */
+.notif-section { margin-bottom: 10px; }
+.notif-section-title { margin: 0 0 6px; font-size: 13px; color: #2f6b3f; }
+.notif-item {
+    display: block;
+    padding: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #214b38;
+    border: 1px solid transparent;
+    margin-bottom: 6px;
+}
+.notif-item:hover { background: #f5f9f5; border-color: rgba(31,74,46,0.06); }
+.notif-item-title { font-weight: 700; font-size: 14px; }
+.notif-item-meta { font-size: 12px; color: #6c7a6e; }
+
+/* empty */
+.notif-empty { color: #6c7a6e; padding: 8px 4px; font-size: 13px; }
+
+/* Modal overlay and inner panel */
+.notif-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2); /* soft dimmed overlay */
+    z-index: 10022;
+}
+
+/* Force display:block when visible */
+.notif-modal[aria-hidden="false"] {
+    display: flex !important;
+}
+
+.notif-modal-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    max-width: 500px;
+    padding: 25px;
+    background: white;
+    color: #333;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border: 1px solid rgba(80, 143, 94, 0.2);
+    position: relative;
+    animation: modalFadeIn 0.2s ease-out;
+    background: linear-gradient(to bottom, #ffffff, #f8f9f8);
+}
+
+.notif-modal-close {
+    position: absolute;
+    right: -30px;
+    top: -2px;
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+    color: #ffffff;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+.notif-modal-close:hover { opacity: 1; }
+
+.notif-modal-inner h3 {
+    width: 100%;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+    text-align: center;
+    color: inherit;
+    font-weight: 500;
+}
+
+.notif-modal-content {
+    width: 100%;
+    color: inherit;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Subtle fade-in animation */
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === SAFETY FIXES === */
+/* Make sure hidden notification containers never block clicks or typing */
+#notifDropdown[style*="display: none"],
+#notifModal[style*="display: none"],
+.header-notif[style*="display: none"] {
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+/* Prevent inactive overlays from covering forms */
+.notif-modal[aria-hidden="true"] {
+    pointer-events: none;
+    opacity: 0;
+    z-index: -1;
+}
+
+/* Ensure visible modal always appears on top */
+.notif-modal[aria-hidden="false"] {
+    pointer-events: auto;
+    opacity: 1;
+    z-index: 10023;
+}
